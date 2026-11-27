@@ -2,7 +2,9 @@
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Streamlit App](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B.svg)](https://streamlit.io/)
+[![Streamlit App](https://img.shields.io/badge/Live%20Dashboard-Streamlit-FF4B4B.svg)](https://cellsense-intelligent-battery-life-prediction-zoqpzsugyappm7qe.streamlit.app/)
+
+🚀 **Live Deployed App:** [https://cellsense-intelligent-battery-life-prediction-zoqpzsugyappm7qe.streamlit.app/](https://cellsense-intelligent-battery-life-prediction-zoqpzsugyappm7qe.streamlit.app/)
 
 An end-to-end Machine Learning pipeline that audits, prepares, trains, evaluates, and deploys predictive regression models for Electric Vehicle (EV) battery Remaining Useful Life (RUL) estimation using cycle-level sensor telemetry across 200 battery packs.
 
@@ -22,7 +24,7 @@ python3 run_all.py
 ```
 
 ### 3. Launch Interactive Operations Dashboard
-Explore unseen test fleet batteries, run real-time "What-If" RUL simulations, and inspect model explainability:
+Explore unseen test fleet batteries, run real-time "What-If" RUL simulations, and inspect model explainability online at **[CellSense Live App](https://cellsense-intelligent-battery-life-prediction-zoqpzsugyappm7qe.streamlit.app/)**, or run locally:
 ```bash
 streamlit run app.py
 ```
