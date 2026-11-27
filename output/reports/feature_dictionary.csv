@@ -1,0 +1,9 @@
+feature,formula,rationale,future_safe
+soc_change_pct,soc_end_pct - soc_start_pct,cycle-level operational stress/degradation context,True
+charge_discharge_voltage_delta_v,pack_voltage_charge_v - pack_voltage_discharge_v,cycle-level operational stress/degradation context,True
+temperature_above_ambient_c,pack_temp_c - ambient_temp_c,cycle-level operational stress/degradation context,True
+energy_per_dod_kwh_per_pct,energy_discharged_kwh / depth_of_discharge_pct (positive DOD only),cycle-level operational stress/degradation context,True
+pack_temp_c_prior_5cycle_mean,mean of up to 5 preceding cycles within battery,past historical sensor signal,True
+pack_voltage_mean_v_prior_5cycle_mean,mean of up to 5 preceding cycles within battery,past historical sensor signal,True
+state_of_health_pct_prior_5cycle_mean,mean of up to 5 preceding cycles within battery,past historical sensor signal,True
+internal_resistance_mohm_prior_5cycle_mean,mean of up to 5 preceding cycles within battery,past historical sensor signal,True

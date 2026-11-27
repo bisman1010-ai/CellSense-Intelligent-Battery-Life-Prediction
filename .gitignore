@@ -1,0 +1,19 @@
+# Python & OS
+__pycache__/
+*.py[cod]
+.DS_Store
+.Rhistory
+
+# Large raw/intermediate files not needed for Streamlit Cloud app
+work/
+data/raw/
+data/processed/cleaned_battery_data.csv
+data/processed/feature_engineered_battery_data.csv
+data/processed/model_ready_data.csv
+data/processed/train.csv
+output/models/random_forest_model.joblib
+
+# Presentation & PDFs
+*.pptx
+*.pdf
+outputs/

@@ -1,0 +1,4 @@
+stage,rows,columns,valid_target_labels,total_missing_values,exact_duplicate_rows,duplicate_battery_cycle_keys,infinite_numeric_values,unique_batteries,memory_mb
+raw,172779,31,129523,88239,0,0.0,0,200,74.76
+cleaned,172779,31,129523,86514,0,0.0,0,200,61.29
+model_ready_labeled,129523,51,129523,0,0,,0,171,61.39

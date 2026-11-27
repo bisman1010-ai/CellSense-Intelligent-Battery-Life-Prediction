@@ -1,0 +1,5 @@
+model,train_mae,test_mae,train_rmse,test_rmse,train_r2,test_r2,test_mape_pct,test_max_error,training_time_sec
+LightGBM,9.392,39.583,11.948,58.629,0.9986,0.9657,15.23,325.59,1.4
+HistGradientBoosting,10.959,40.036,13.846,59.356,0.9981,0.9649,15.29,304.05,3.85
+Random Forest,7.078,52.002,11.207,76.253,0.9987,0.942,19.4,350.54,2.28
+Ridge Regression,61.011,70.721,77.365,87.376,0.9398,0.9239,32.47,251.71,0.02
