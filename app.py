@@ -487,10 +487,16 @@ def main():
             b_data = filtered_df[filtered_df['battery_id'] == selected_b].sort_values('cycle_index')
             meta_row = b_data.iloc[0]
 
-            max_cyc = int(b_data['cycle_index'].max())
-            min_cyc = int(b_data['cycle_index'].min())
-            cyc_range = st.slider("Cycle Window Zoom", min_value=min_cyc, max_value=max_cyc, value=(min_cyc, max_cyc))
-            b_view = b_data[(b_data['cycle_index'] >= cyc_range[0]) & (b_data['cycle_index'] <= cyc_range[1])]
+            if len(b_data) > 1:
+                obs_range = st.slider(
+                    "Observation Window Zoom (Cycle Step)",
+                    min_value=1,
+                    max_value=len(b_data),
+                    value=(1, len(b_data))
+                )
+                b_view = b_data.iloc[obs_range[0] - 1 : obs_range[1]]
+            else:
+                b_view = b_data
 
             col_m1, col_m2, col_m3, col_m4, col_m5 = st.columns(5)
             col_m1.info(f"**Chemistry:** {meta_row['chemistry']}")
