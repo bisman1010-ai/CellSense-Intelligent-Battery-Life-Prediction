@@ -151,118 +151,118 @@ def main():
     st.markdown("""
     <style>
         .stApp {
-            background: linear-gradient(180deg, #F6F1E7 0%, #EDE4D3 100%);
-            color: #1E2424;
+            background: linear-gradient(180deg, #F1F5F9 0%, #E2E8F0 100%);
+            color: #0F172A;
         }
         [data-testid="stHeader"] {
-            background-color: #F6F1E7;
+            background-color: #F1F5F9;
         }
         [data-testid="stSidebar"] {
-            background-color: #1A4D4E;
-            color: #FFFDF9;
+            background-color: #0F172A;
+            color: #F8FAFC;
         }
         div[data-testid="stMetric"] {
-            background-color: #FFFDF9;
-            border: 1.5px solid #D9CEB8;
-            border-top: 4px solid #1A4D4E;
+            background-color: #FFFFFF;
+            border: 1.5px solid #CBD5E1;
+            border-top: 4px solid #2563EB;
             padding: 14px 16px;
             border-radius: 10px;
-            box-shadow: 0 3px 10px rgba(26, 77, 78, 0.07);
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
             transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
         }
         div[data-testid="stMetric"]:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 18px rgba(26, 77, 78, 0.14);
-            border-color: #1A4D4E;
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.14);
+            border-color: #2563EB;
         }
         div[data-testid="stMetricLabel"] {
-            color: #525B5B !important;
+            color: #475569 !important;
             font-weight: 600 !important;
         }
         div[data-testid="stMetricValue"] {
-            color: #1A4D4E !important;
+            color: #1E3A8A !important;
             font-weight: 800 !important;
         }
         .stTabs [data-baseweb="tab-list"] {
             gap: 10px;
-            border-bottom: 2px solid #D5C8B0;
+            border-bottom: 2px solid #CBD5E1;
             padding-bottom: 4px;
         }
         .stTabs [data-baseweb="tab"] {
-            background-color: #E7DEC9;
-            border: 1px solid #D5C8B0;
+            background-color: #E2E8F0;
+            border: 1px solid #CBD5E1;
             border-radius: 8px 8px 0 0;
             padding: 10px 18px;
-            color: #2B3333;
+            color: #1E293B;
             font-weight: 600;
             transition: background-color 0.15s ease, color 0.15s ease;
         }
         .stTabs [data-baseweb="tab"]:hover {
-            background-color: #246364;
-            color: #FFFDF9;
+            background-color: #1D4ED8;
+            color: #FFFFFF;
             cursor: pointer;
         }
         .stTabs [aria-selected="true"] {
-            background-color: #1A4D4E !important;
-            color: #FFFDF9 !important;
-            border: 1.5px solid #1A4D4E !important;
+            background-color: #1E3A8A !important;
+            color: #FFFFFF !important;
+            border: 1.5px solid #1E3A8A !important;
             font-weight: 700 !important;
         }
         div[data-baseweb="select"] > div {
-            background-color: #FFFDF9 !important;
-            border: 1.5px solid #C8BBA2 !important;
+            background-color: #FFFFFF !important;
+            border: 1.5px solid #CBD5E1 !important;
             border-radius: 8px !important;
         }
         div[data-baseweb="select"] > div:hover {
-            border-color: #1A4D4E !important;
+            border-color: #2563EB !important;
         }
         .stButton > button {
-            background-color: #FFFDF9;
-            color: #1A4D4E;
-            border: 1.5px solid #C8BBA2;
+            background-color: #FFFFFF;
+            color: #1E3A8A;
+            border: 1.5px solid #CBD5E1;
             border-radius: 8px;
             font-weight: 700;
             transition: all 0.15s ease;
         }
         .stButton > button:hover {
-            background-color: #1A4D4E;
-            color: #FFFDF9;
-            border-color: #1A4D4E;
+            background-color: #2563EB;
+            color: #FFFFFF;
+            border-color: #2563EB;
             transform: translateY(-1px);
-            box-shadow: 0 4px 10px rgba(26, 77, 78, 0.2);
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.22);
         }
         [data-testid="stExpander"] {
-            background-color: #FFFDF9;
-            border: 1.5px solid #D9CEB8;
+            background-color: #FFFFFF;
+            border: 1.5px solid #CBD5E1;
             border-radius: 10px;
         }
     </style>
-    <div style="background: linear-gradient(125deg, #133A3B 0%, #1A4D4E 55%, #266A6B 100%); padding: 24px 28px; border-radius: 14px; border: 1px solid #133A3B; margin-bottom: 22px; box-shadow: 0 6px 18px rgba(19, 58, 59, 0.18); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+    <div style="background: linear-gradient(125deg, #0F172A 0%, #1E3A8A 55%, #2563EB 100%); padding: 24px 28px; border-radius: 14px; border: 1px solid #0F172A; margin-bottom: 22px; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
         <div style="display: flex; align-items: center; gap: 16px;">
-            <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(255, 253, 249, 0.14); border: 1px solid rgba(255, 253, 249, 0.28); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.28); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="2" y="7" width="16" height="10" rx="2" ry="2"></rect>
                     <line x1="22" y1="11" x2="22" y2="13"></line>
-                    <path d="M11 10l-2 3h3l-2 3" stroke="#A7F3D0" stroke-width="2"></path>
+                    <path d="M11 10l-2 3h3l-2 3" stroke="#93C5FD" stroke-width="2"></path>
                 </svg>
             </div>
             <div>
-                <div style="font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #A7F3D0; margin-bottom: 3px;">
+                <div style="font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #93C5FD; margin-bottom: 3px;">
                     EV Fleet Telemetry &amp; Prognostics Platform
                 </div>
-                <h1 style="margin: 0; font-size: 26px; font-weight: 800; color: #FFFDF9; letter-spacing: -0.4px; line-height: 1.2;">
+                <h1 style="margin: 0; font-size: 26px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.4px; line-height: 1.2;">
                     CellSense — Intelligent Battery Life Prediction
                 </h1>
-                <p style="margin: 4px 0 0 0; font-size: 14px; color: #DCEBE9;">
+                <p style="margin: 4px 0 0 0; font-size: 14px; color: #DBEAFE;">
                     Cycle-level Remaining Useful Life (RUL) forecasting, degradation diagnostics, and what-if simulation.
                 </p>
             </div>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-            <span style="background-color: rgba(167, 243, 208, 0.16); color: #A7F3D0; border: 1px solid rgba(167, 243, 208, 0.4); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;">
+            <span style="background-color: rgba(147, 197, 253, 0.18); color: #BFDBFE; border: 1px solid rgba(147, 197, 253, 0.45); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;">
                 ● LightGBM Champion
             </span>
-            <span style="background-color: rgba(255, 253, 249, 0.12); color: #FFFDF9; border: 1px solid rgba(255, 253, 249, 0.25); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;">
+            <span style="background-color: rgba(255, 255, 255, 0.12); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.25); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;">
                 Leakage-Safe Holdout
             </span>
         </div>
@@ -411,22 +411,22 @@ def main():
                 st.progress(thermal_load)
 
             # Live Multi-Model Consensus Bar Chart
-            fig_m, ax_m = plt.subplots(figsize=(6.2, 2.6), facecolor='#FFFDF9')
-            ax_m.set_facecolor('#FFFDF9')
+            fig_m, ax_m = plt.subplots(figsize=(6.2, 2.6), facecolor='#FFFFFF')
+            ax_m.set_facecolor('#FFFFFF')
             m_names = list(model_preds.keys())
             m_vals = list(model_preds.values())
-            colors = ['#1F6E6C' if n == 'LightGBM' else '#B8A892' for n in m_names]
-            bars = ax_m.barh(m_names[::-1], m_vals[::-1], color=colors[::-1], height=0.55, edgecolor='#8C7D6B', linewidth=0.6)
+            colors = ['#2563EB' if n == 'LightGBM' else '#94A3B8' for n in m_names]
+            bars = ax_m.barh(m_names[::-1], m_vals[::-1], color=colors[::-1], height=0.55, edgecolor='#64748B', linewidth=0.6)
             for bar, val in zip(bars, m_vals[::-1]):
-                ax_m.text(val + max(m_vals) * 0.02 + 5, bar.get_y() + bar.get_height() / 2, f"{val:.0f}", va='center', fontsize=9.5, fontweight='bold', color='#241E19')
+                ax_m.text(val + max(m_vals) * 0.02 + 5, bar.get_y() + bar.get_height() / 2, f"{val:.0f}", va='center', fontsize=9.5, fontweight='bold', color='#0F172A')
             ax_m.set_xlim(0, max(m_vals) * 1.18 + 40)
-            ax_m.set_title("Live Multi-Model Consensus (Predicted RUL Cycles)", fontsize=10.5, fontweight='bold', color='#241E19', loc='left')
+            ax_m.set_title("Live Multi-Model Consensus (Predicted RUL Cycles)", fontsize=10.5, fontweight='bold', color='#0F172A', loc='left')
             ax_m.spines['top'].set_visible(False)
             ax_m.spines['right'].set_visible(False)
-            ax_m.spines['left'].set_color('#CFC1AA')
-            ax_m.spines['bottom'].set_color('#CFC1AA')
-            ax_m.tick_params(colors='#3D332A', labelsize=9)
-            ax_m.grid(axis='x', alpha=0.25, color='#B8A892')
+            ax_m.spines['left'].set_color('#CBD5E1')
+            ax_m.spines['bottom'].set_color('#CBD5E1')
+            ax_m.tick_params(colors='#334155', labelsize=9)
+            ax_m.grid(axis='x', alpha=0.25, color='#94A3B8')
             plt.tight_layout()
             st.pyplot(fig_m)
             plt.close(fig_m)
@@ -442,20 +442,20 @@ def main():
                 )
                 sweep_preds.append(float(np.clip(champion_model.predict(row_s)[0], 0, None)))
 
-            fig_s, ax_s = plt.subplots(figsize=(6.2, 2.5), facecolor='#FFFDF9')
-            ax_s.set_facecolor('#FFFDF9')
-            ax_s.plot(soh_sweep, sweep_preds, color='#1F6E6C', lw=2.2, label='RUL vs. SOH Curve')
-            ax_s.scatter([sim_soh], [predicted_rul], color='#D97706', s=75, zorder=5, edgecolor='#241E19', linewidth=1.2, label='Current Operating Point')
-            ax_s.set_title("Sensitivity: Predicted RUL Across State of Health (%)", fontsize=10.5, fontweight='bold', color='#241E19', loc='left')
-            ax_s.set_xlabel("State of Health (%)", fontsize=9, fontweight='bold', color='#3D332A')
-            ax_s.set_ylabel("RUL (cycles)", fontsize=9, fontweight='bold', color='#3D332A')
+            fig_s, ax_s = plt.subplots(figsize=(6.2, 2.5), facecolor='#FFFFFF')
+            ax_s.set_facecolor('#FFFFFF')
+            ax_s.plot(soh_sweep, sweep_preds, color='#2563EB', lw=2.2, label='RUL vs. SOH Curve')
+            ax_s.scatter([sim_soh], [predicted_rul], color='#F59E0B', s=75, zorder=5, edgecolor='#0F172A', linewidth=1.2, label='Current Operating Point')
+            ax_s.set_title("Sensitivity: Predicted RUL Across State of Health (%)", fontsize=10.5, fontweight='bold', color='#0F172A', loc='left')
+            ax_s.set_xlabel("State of Health (%)", fontsize=9, fontweight='bold', color='#334155')
+            ax_s.set_ylabel("RUL (cycles)", fontsize=9, fontweight='bold', color='#334155')
             ax_s.spines['top'].set_visible(False)
             ax_s.spines['right'].set_visible(False)
-            ax_s.spines['left'].set_color('#CFC1AA')
-            ax_s.spines['bottom'].set_color('#CFC1AA')
-            ax_s.tick_params(colors='#3D332A', labelsize=8.5)
-            ax_s.grid(True, alpha=0.25, color='#B8A892')
-            ax_s.legend(loc='upper left', fontsize=8.5, frameon=True, facecolor='#FFFDF9', edgecolor='#D8CCB8')
+            ax_s.spines['left'].set_color('#CBD5E1')
+            ax_s.spines['bottom'].set_color('#CBD5E1')
+            ax_s.tick_params(colors='#334155', labelsize=8.5)
+            ax_s.grid(True, alpha=0.25, color='#94A3B8')
+            ax_s.legend(loc='upper left', fontsize=8.5, frameon=True, facecolor='#FFFFFF', edgecolor='#CBD5E1')
             plt.tight_layout()
             st.pyplot(fig_s)
             plt.close(fig_s)
@@ -505,9 +505,9 @@ def main():
             col_m4.info(f"**Climate:** {meta_row['climate_zone']}")
             col_m5.info(f"**Total Cycles:** {len(b_data)}")
 
-            fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 5), facecolor='#FFFDF9')
-            ax1.set_facecolor('#FFFDF9')
-            ax2.set_facecolor('#FFFDF9')
+            fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15, 5), facecolor='#FFFFFF')
+            ax1.set_facecolor('#FFFFFF')
+            ax2.set_facecolor('#FFFFFF')
 
             ax1.plot(b_view['cycle_index'], b_view['remaining_useful_cycles'], 'k-', lw=2.4, label='Actual RUL')
             overlay_styles = {
