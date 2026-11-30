@@ -121,26 +121,63 @@ def init_simulator_state():
         apply_preset("Balanced Baseline")
 
 
-def build_feature_row(sample_row, feature_cols, soh, cycle, res, temp, amb, high_temp, dod, chem, strat, c_rate, d_rate):
+def get_scaler_params(pipeline):
+    """Return {feature: (center, scale)} from the fitted RobustScaler in the preprocessing pipeline.
+
+    The models were trained on RobustScaler-transformed features (see src/preprocess.py), so raw
+    slider values (e.g. SOH = 88.5 %) must be scaled the same way before calling model.predict().
+    """
+    num_cols = list(pipeline.transformers_[0][2])
+    scaler = pipeline.named_transformers_['num'].named_steps['scale']
+    return {c: (float(ctr), float(scl) if scl != 0 else 1.0) for c, ctr, scl in zip(num_cols, scaler.center_, scaler.scale_)}
+
+
+def build_feature_row(sample_row, feature_cols, soh, cycle, res, temp, amb, high_temp, dod, chem, strat, c_rate, d_rate,
+                      pipeline=None, cap=75.0):
+    # Start from a real (already scaled) test row so features without a slider keep realistic values.
     input_dict = {col: sample_row[col] for col in feature_cols}
-    input_dict['cycle_index'] = cycle
-    input_dict['state_of_health_pct'] = soh
-    input_dict['state_of_health_pct_prior_5cycle_mean'] = soh + 0.1
-    input_dict['internal_resistance_mohm'] = res
-    input_dict['internal_resistance_mohm_prior_5cycle_mean'] = res - 0.2
-    input_dict['pack_temp_c'] = temp
-    input_dict['pack_temp_c_prior_5cycle_mean'] = temp
-    input_dict['ambient_temp_c'] = amb
-    input_dict['temperature_above_ambient_c'] = temp - amb
-    input_dict['depth_of_discharge_pct'] = dod
-    input_dict['cumulative_high_temp_hours'] = high_temp
-    input_dict['charge_c_rate'] = c_rate
-    input_dict['discharge_c_rate'] = d_rate
+
+    # Raw (physical-unit) values driven by the simulator inputs, plus the features derived from them
+    # in src/preprocess.py so that correlated columns stay consistent with each other.
+    voltage = 411.0
+    energy_kwh = dod / 100.0 * cap * soh / 100.0
+    raw = {
+        'cycle_index': cycle,
+        'battery_age_days': cycle * 1.67,
+        'equivalent_full_cycles': cycle * dod / 100.0,
+        'state_of_health_pct': soh,
+        'state_of_health_pct_prior_5cycle_mean': soh + 0.1,
+        'internal_resistance_mohm': res,
+        'internal_resistance_mohm_prior_5cycle_mean': res - 0.2,
+        'pack_temp_c': temp,
+        'pack_temp_c_prior_5cycle_mean': temp,
+        'ambient_temp_c': amb,
+        'temperature_above_ambient_c': temp - amb,
+        'depth_of_discharge_pct': dod,
+        'soc_change_pct': -dod,
+        'cumulative_high_temp_hours': high_temp,
+        'charge_c_rate': c_rate,
+        'discharge_c_rate': d_rate,
+        'charge_current_a': c_rate * cap * 1000.0 / voltage,
+        'discharge_current_a': d_rate * cap * 1000.0 / voltage,
+        'nominal_capacity_kwh': cap,
+        'energy_discharged_kwh': energy_kwh,
+        'energy_per_dod_kwh_per_pct': energy_kwh / dod if dod > 0 else 0.0,
+    }
+
+    params = get_scaler_params(pipeline) if pipeline is not None else {}
+    for col, val in raw.items():
+        if col in input_dict:
+            if col in params:
+                center, scale = params[col]
+                input_dict[col] = (val - center) / scale
+            else:
+                input_dict[col] = val
 
     for c in ['chemistry_LFP', 'chemistry_NCA', 'chemistry_NMC']:
-        input_dict[c] = 1.0 if chem in c else 0.0
+        input_dict[c] = 1.0 if c == f'chemistry_{chem}' else 0.0
     for s in ['usage_strategy_Aggressive', 'usage_strategy_Balanced', 'usage_strategy_Conservative', 'usage_strategy_Fast-Charge Heavy']:
-        input_dict[s] = 1.0 if strat in s else 0.0
+        input_dict[s] = 1.0 if s == f'usage_strategy_{strat}' else 0.0
 
     return pd.DataFrame([input_dict])[feature_cols]
 
@@ -270,7 +307,7 @@ def main():
     """, unsafe_allow_html=True)
 
     df, benchmark_df = load_data()
-    models, _ = load_models()
+    models, pipeline = load_models()
     champion_model = models["LightGBM"]
 
     # Top KPI Metrics Banner
@@ -357,7 +394,7 @@ def main():
         pred_input = build_feature_row(
             sample_row, feature_cols, sim_soh, sim_cycle, sim_res,
             sim_temp, sim_amb, sim_high_temp, sim_dod, sim_chem, sim_strat,
-            sim_c_rate, sim_discharge_rate
+            sim_c_rate, sim_discharge_rate, pipeline=pipeline, cap=sim_capacity
         )
 
         model_preds = {
@@ -438,7 +475,7 @@ def main():
                 row_s = build_feature_row(
                     sample_row, feature_cols, s_val, sim_cycle, sim_res,
                     sim_temp, sim_amb, sim_high_temp, sim_dod, sim_chem, sim_strat,
-                    sim_c_rate, sim_discharge_rate
+                    sim_c_rate, sim_discharge_rate, pipeline=pipeline, cap=sim_capacity
                 )
                 sweep_preds.append(float(np.clip(champion_model.predict(row_s)[0], 0, None)))
 
